@@ -1,0 +1,9 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("raw_dataset.csv")
+
+# Quick overview
+print(df.head())
+print(df.info())
+print(df.describe())
