@@ -1,0 +1,26 @@
+# Remove duplicate rows
+df = df.drop_duplicates()
+# IQR method
+Q1 = df['column_name'].quantile(0.25)
+Q3 = df['column_name'].quantile(0.75)
+IQR = Q3 - Q1
+
+df = df[~((df['column_name'] < (Q1 - 1.5 * IQR)) | (df['column_name'] > (Q3 + 1.5 * IQR)))]
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Histogram
+sns.histplot(df['column_name'])
+plt.show()
+
+# Boxplot for outliers
+sns.boxplot(x=df['column_name'])
+plt.show()
+
+# Correlation heatmap
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm")
+plt.show()
+import plotly.express as px
+
+fig = px.scatter(df, x="feature1", y="feature2", color="category")
+fig.show()
